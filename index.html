@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Community Day Islamabad Badge Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+    
+
+    body {
+      font-family: 'Poppins', sans-serif; /* Regular Poppins for normal text */
+      margin: 0;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      overflow-x: hidden;
+    }
+
+    /* Example: make headers bold italic Poppins */
+    .header h1, 
+    .main-content h2, 
+    .popup-form h3 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    /* Optional: make buttons bold Poppins */
+    .cta-button {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    .header {
+      background: linear-gradient(135deg, #161b22, #0d1117);
+      padding: 30px 0;
+      text-align: center;
+      border-bottom: 1px solid #30363d;
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      color: #ff9900;
+      margin: 0;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .header p {
+      font-size: 1.2rem;
+      color: #8b949e;
+      margin-top: 5px;
+    }
+
+    .main-content { padding: 30px 0; text-align: center; }
+    .badge-preview-container { margin-bottom: 40px; max-width: 350px; margin-left: auto; margin-right: auto; }
+    .badge-preview-image { width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: block; }
+
+    .main-content h2 { font-size: 2.5rem; color: #ff9900; margin-bottom: 20px; }
+    .main-content p { font-size: 1.1rem; line-height: 1.6; max-width: 800px; margin: 0 auto 40px; }
+
+    .button-group { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .cta-button {
+      background-color: #ff9900;
+      color: #0d1117;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+    .cta-button:hover { background-color: #ffad33; }
+    .cta-button.secondary { background-color: #30363d; color: #c9d1d9; }
+    .cta-button.secondary:hover { background-color: #484f58; }
+
+    .popup-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.8); display: none;
+      justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px);
+    }
+
+    .popup-form {
+      background-color: #161b22; padding: 40px; border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); width: 90%; max-width: 500px;
+      text-align: center; position: relative;
+    }
+
+    .popup-form h3 { font-size: 2rem; color: #ff9900; margin-top: 0; margin-bottom: 20px; }
+    .popup-form input[type="text"], .popup-form input[type="file"] {
+      width: calc(100% - 22px); padding: 10px; margin-bottom: 20px;
+      border-radius: 5px; border: 1px solid #30363d; background-color: #0d1117; color: #c9d1d9;
+    }
+
+    .popup-form button {
+      width: 100%; padding: 15px; font-size: 1.1rem;
+      background-color: #ff9900; color: #0d1117; border: none; border-radius: 5px;
+      cursor: pointer; transition: background-color 0.3s ease; font-weight: bold;
+    }
+    .popup-form button:hover { background-color: #ffad33; }
+
+    .close-btn { position: absolute; top: 15px; right: 15px; font-size: 1.5rem; color: #8b949e; cursor: pointer; }
+
+    .footer { background-color: #161b22; padding: 20px 0; text-align: center; font-size: 0.9rem; color: #8b949e; }
+    
+    @media (max-width: 768px) { .header h1 { font-size: 2.5rem; } .main-content h2 { font-size: 2rem; } .popup-form { padding: 30px; } }
+    @media (max-width: 480px) { .header h1 { font-size: 2rem; } .header p { font-size: 1rem; } }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1>AWS COMMUNITY DAY ISLAMABAD</h1>
+      <p>Join us for a full day of learning, networking, and collaboration.</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="badge-preview-container">
+        <h3>AWS Attendee Badge</h3>
+        <img src="AWS Attendee.png" alt="AWS Attendee Badge Preview" id="badge-display-image" class="badge-preview-image">
+      </div>
+      <h2>Generate Your Custom Badge</h2>
+      <p>Create your personalized attendee badge to share on social media and show you're joining us!</p>
+      <div class="button-group">
+        <a href="#" class="cta-button" id="generate-badge-btn">Create My Badge</a>
+        <a href="#" id="download-badge-btn" class="cta-button secondary" style="display:none;">Download Badge</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 AWS Community Day Islamabad. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="popup-overlay" id="popup">
+    <div class="popup-form">
+        <span class="close-btn" id="close-popup">&times;</span>
+      <h3>Create Your Badge</h3>
+      <input type="text" id="name-input" placeholder="Enter your full name" required>
+      <input type="file" id="photo-input" accept="image/*" required>
+      <button id="generate-btn">Generate Badge</button>
+    </div>
+  </div>
+
+  <canvas id="badgeCanvas" width="800" height="1000" style="display:none;"></canvas>
+
+  <script>
+    const generateBadgeBtn = document.getElementById('generate-badge-btn');
+    const popup = document.getElementById('popup');
+    const closePopup = document.getElementById('close-popup');
+    const nameInput = document.getElementById('name-input');
+    const photoInput = document.getElementById('photo-input');
+    const generateBtn = document.getElementById('generate-btn');
+    const canvas = document.getElementById('badgeCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const badgeDisplayImage = document.getElementById('badge-display-image');
+    const downloadBadgeBtn = document.getElementById('download-badge-btn');
+
+    generateBadgeBtn.addEventListener('click', (e) => { e.preventDefault(); popup.style.display = 'flex'; });
+    closePopup.addEventListener('click', () => { popup.style.display = 'none'; });
+
+    const cardTemplate = new Image();
+    cardTemplate.src = 'AWS Attendee temp.jpg'; 
+
+    const strokeImage = new Image();
+    strokeImage.src = 'Stroke.png'; // <-- new overlay/stroke image
+
+    generateBtn.addEventListener('click', () => {
+        const name = nameInput.value;
+        const photoFile = photoInput.files[0];
+        if (!name || !photoFile) { alert('Please provide both your name and a photo.'); return; }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const userPhoto = new Image();
+            userPhoto.onload = () => {
+                drawBadge(name, userPhoto);
+                
+                const finalImageURL = canvas.toDataURL('image/png');
+                badgeDisplayImage.src = finalImageURL;
+
+                downloadBadgeBtn.href = finalImageURL;
+                downloadBadgeBtn.download = `AWS_Community_Day_${name.replace(/\s+/g, '_')}.png`;
+                downloadBadgeBtn.style.display = 'inline-block';
+
+                popup.style.display = 'none';
+            };
+            userPhoto.src = e.target.result;
+        };
+        reader.readAsDataURL(photoFile);
+    });
+
+    function drawBadge(name, photo) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // --- 1. Background template (contain) ---
+    const canvasRatio = canvas.width / canvas.height;
+    const templateRatio = cardTemplate.width / cardTemplate.height;
+    let drawWidth, drawHeight, offsetX = 0, offsetY = 0;
+    if(templateRatio > canvasRatio){ 
+        drawWidth = canvas.width;
+        drawHeight = drawWidth / templateRatio;
+        offsetY = (canvas.height - drawHeight)/2;
+    } else { 
+        drawHeight = canvas.height;
+        drawWidth = drawHeight * templateRatio;
+        offsetX = (canvas.width - drawWidth)/2;
+    }
+    ctx.drawImage(cardTemplate, offsetX, offsetY, drawWidth, drawHeight);
+
+    // --- 2. Circular profile photo ---
+    const photoSize = 330;
+    const photoX = canvas.width/2 - photoSize/2;
+    const photoY = 305;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(photoX + photoSize/2, photoY + photoSize/2, photoSize/2, 0, Math.PI*2, true);
+    ctx.closePath();
+    ctx.clip();
+
+    const photoRatio = photo.width / photo.height;
+    let pWidth = photo.width, pHeight = photo.height, px=0, py=0;
+    if(photoRatio > 1){ pWidth = photo.height; px = (photo.width - pWidth)/2; }
+    else { pHeight = photo.width; py = (photo.height - pHeight)/2; }
+
+    ctx.drawImage(photo, px, py, pWidth, pHeight, photoX, photoY, photoSize, photoSize);
+    ctx.restore();
+
+    // --- 3. Stroke/overlay image ---
+    if(strokeImage.complete){
+        ctx.drawImage(strokeImage, 0, 0, canvas.width, canvas.height);
+    } else {
+        strokeImage.onload = () => { ctx.drawImage(strokeImage, 0, 0, canvas.width, canvas.height); }
+    }
+
+    // --- 4. Name (auto-scale if too long) ---
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+
+    let fontSize = 44; // starting font size
+    ctx.font = `italic bold ${fontSize}px Poppins`;
+
+    const maxWidth = canvas.width * 0.5; // maximum 50% of canvas width
+
+    // Reduce font size until name fits
+    while(ctx.measureText(name).width > maxWidth && fontSize > 10){
+        fontSize -= 1;
+        ctx.font = `italic bold ${fontSize}px Poppins`;
+    }
+
+    ctx.fillText(name, canvas.width / 2, 650);
+}
+
+  
+  </script>
+
+</body>
+</html>
