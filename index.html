@@ -7,7 +7,7 @@
   <title>AWS Student Community Day Islamabad 2026</title>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:ital,wght@0,400;0,700;1,700&family=Bree+Serif&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Poppins:ital,wght@0,400;0,700;1,700&family=Roboto+Slab:wght@700;800&display=swap"
     rel="stylesheet">
   <!-- Cooper Black via CDN -->
   <link href="https://fonts.cdnfonts.com/css/cooper-black" rel="stylesheet">
@@ -496,34 +496,34 @@
 
       // 3. Name in Bottom Right Area (next to image)
       ctx.fillStyle = '#F29313'; // Proper orange/gold
-      ctx.textAlign = 'center';
+      ctx.textAlign = 'left';
 
-      // Use Cooper Black for the font
-      let fontSize = 70; // High starting font size for short names
-      ctx.font = `${fontSize}px "Cooper Black", serif`;
+      // Use Roboto Slab (reliable Google Font)
+      let fontSize = 70;
+      ctx.font = `800 ${fontSize}px "Roboto Slab", serif`;
 
-      const maxWidth = 320; 
-      const centerX = 500 + (maxWidth / 2) + 30;
-      let startY = 740;
-      
+      const maxWidth = 340;
+      const startX = 540;
+      const startY = 740;
+
       // Auto-scale font size to fit width (approach maxWidth, but with bounds)
       let textWidth = ctx.measureText(name).width;
       if (textWidth < maxWidth && name.length < 12) {
         while (ctx.measureText(name).width < maxWidth * 0.8 && fontSize < 90) {
           fontSize += 2;
-          ctx.font = `${fontSize}px "Cooper Black", serif`;
+          ctx.font = `800 ${fontSize}px "Roboto Slab", serif`;
         }
       } else {
         // Allow slightly more vertical space by keeping font size reasonable (min 35px)
         while (ctx.measureText(name).width > maxWidth * 1.5 && fontSize > 35) {
           fontSize -= 2;
-          ctx.font = `${fontSize}px "Cooper Black", serif`;
+          ctx.font = `800 ${fontSize}px "Roboto Slab", serif`;
         }
       }
 
       const lineHeight = fontSize * 1.05;
 
-      // Wrapping Text Logic (Updated for up to 3 lines and Center Alignment)
+      // Wrapping Text Logic (Updated for Left Alignment)
       function wrapText(context, text, x, y, maxWidth, lineHeight) {
         const words = text.split(' ');
         let lines = [];
@@ -533,7 +533,7 @@
           let testLine = line + words[n] + ' ';
           let metrics = context.measureText(testLine);
           let testWidth = metrics.width;
-          
+
           if (testWidth > maxWidth && n > 0) {
             lines.push(line);
             line = words[n] + ' ';
@@ -543,9 +543,7 @@
         }
         lines.push(line);
 
-        // Limit to 3 lines if possible, or just vertically center whatever we have
-        // (Actually, simple wrapping will naturally handle 3 lines if the text is long enough)
-        
+        // Vertically adjust starting Y if there are multiple lines (to keep it centered)
         let totalHeight = lines.length * lineHeight;
         let currentY = y - (totalHeight / 2) + (lineHeight / 2);
 
@@ -555,7 +553,7 @@
         });
       }
 
-      wrapText(ctx, name, centerX, startY, maxWidth, lineHeight);
+      wrapText(ctx, name, startX, startY, maxWidth, lineHeight);
     }
   </script>
 
