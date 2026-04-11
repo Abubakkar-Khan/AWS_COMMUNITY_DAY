@@ -496,56 +496,66 @@
 
       // 3. Name in Bottom Right Area (next to image)
       ctx.fillStyle = '#F29313'; // Proper orange/gold
-      ctx.textAlign = 'left';
+      ctx.textAlign = 'center';
 
       // Use Cooper Black for the font
       let fontSize = 70; // High starting font size for short names
       ctx.font = `${fontSize}px "Cooper Black", serif`;
 
-      const startX = 500;
-      const startY = 670;
-      const maxWidth = 340; // Area next to image
-
-      // Auto-scale font size to fit width (increase for short, decrease for long)
+      const maxWidth = 320; 
+      const centerX = 500 + (maxWidth / 2) + 30;
+      let startY = 740;
+      
+      // Auto-scale font size to fit width (approach maxWidth, but with bounds)
       let textWidth = ctx.measureText(name).width;
-
-      // Increase/Decrease font size to approach maxWidth, but with bounds
-      if (textWidth < maxWidth && name.length < 10) {
-        while (ctx.measureText(name).width < maxWidth * 0.9 && fontSize < 90) {
+      if (textWidth < maxWidth && name.length < 12) {
+        while (ctx.measureText(name).width < maxWidth * 0.8 && fontSize < 90) {
           fontSize += 2;
           ctx.font = `${fontSize}px "Cooper Black", serif`;
         }
       } else {
-        while (ctx.measureText(name).width > maxWidth && fontSize > 20) {
+        // Allow slightly more vertical space by keeping font size reasonable (min 35px)
+        while (ctx.measureText(name).width > maxWidth * 1.5 && fontSize > 35) {
           fontSize -= 2;
           ctx.font = `${fontSize}px "Cooper Black", serif`;
         }
       }
 
-      const lineHeight = fontSize * 1.1;
+      const lineHeight = fontSize * 1.05;
 
-      // Wrapping Text Logic
+      // Wrapping Text Logic (Updated for up to 3 lines and Center Alignment)
       function wrapText(context, text, x, y, maxWidth, lineHeight) {
         const words = text.split(' ');
+        let lines = [];
         let line = '';
-        let currentY = y;
 
         for (let n = 0; n < words.length; n++) {
           let testLine = line + words[n] + ' ';
           let metrics = context.measureText(testLine);
           let testWidth = metrics.width;
+          
           if (testWidth > maxWidth && n > 0) {
-            context.fillText(line, x, currentY);
+            lines.push(line);
             line = words[n] + ' ';
-            currentY += lineHeight;
           } else {
             line = testLine;
           }
         }
-        context.fillText(line, x, currentY);
+        lines.push(line);
+
+        // Limit to 3 lines if possible, or just vertically center whatever we have
+        // (Actually, simple wrapping will naturally handle 3 lines if the text is long enough)
+        
+        let totalHeight = lines.length * lineHeight;
+        let currentY = y - (totalHeight / 2) + (lineHeight / 2);
+
+        lines.forEach(l => {
+          context.fillText(l.trim(), x, currentY);
+          currentY += lineHeight;
+        });
       }
 
-      wrapText(ctx, name, startX, startY, maxWidth, lineHeight);
+      wrapText(ctx, name, centerX, startY, maxWidth, lineHeight);
     }
   </script>
 
